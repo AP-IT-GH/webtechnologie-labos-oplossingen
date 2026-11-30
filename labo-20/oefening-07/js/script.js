@@ -1,11 +1,11 @@
 // Een eigen Promise die kan slagen of mislukken
-const checkVoorraad = (aantal) => {
+const checkStock = (amount) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            if (aantal >= 5) {
-                resolve(`Genoeg op voorraad: ${aantal} stuks`)
+            if (amount >= 5) {
+                resolve(`Genoeg op voorraad: ${amount} stuks`)
             } else {
-                reject(new Error(`Te weinig voorraad: ${aantal} stuks`))
+                reject(new Error(`Te weinig voorraad: ${amount} stuks`))
             }
         }, 2000)
     })
@@ -13,14 +13,14 @@ const checkVoorraad = (aantal) => {
 
 // await geeft de waarde van resolve() terug, en gooit wat reject() meegeeft.
 // Die fout vang je op met try/catch.
-const toonVoorraad = async (aantal) => {
+const showStock = async (amount) => {
     try {
-        const bericht = await checkVoorraad(aantal)
-        console.log('Geslaagd:', bericht)
-    } catch (fout) {
-        console.error('Mislukt:', fout.message)
+        const message = await checkStock(amount)
+        console.log('Geslaagd:', message)
+    } catch (error) {
+        console.error('Mislukt:', error.message)
     }
 }
 
-toonVoorraad(7) // resolve
-toonVoorraad(2) // reject
+showStock(7) // resolve
+showStock(2) // reject

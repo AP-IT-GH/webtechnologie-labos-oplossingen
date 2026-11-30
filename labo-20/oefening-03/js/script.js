@@ -11,8 +11,8 @@ const main = async () => {
     try {
         const result = await multiply(4, 7)
         console.log('Resultaat:', result)
-    } catch (fout) {
-        console.error('Er ging iets mis:', fout.message)
+    } catch (error) {
+        console.error('Er ging iets mis:', error.message)
     }
 }
 

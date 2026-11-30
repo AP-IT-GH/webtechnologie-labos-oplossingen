@@ -17,16 +17,10 @@ console.log('Zonder await:', multiply(4, 7))
 // Dit mag hier op het hoogste niveau omdat dit script een module is.
 console.log('Met await:', await multiply(4, 7))
 
-// Stap 4: await in een gewone functie geeft een SyntaxError, want await mag
-// enkel in een async-functie of op het hoogste niveau van een module.
-// const toonFout = () => {
-//     console.log('In een gewone functie:', await multiply(4, 7))
-// }
-// toonFout()
-
-// Stap 5: met async werkt het wel
-const toonResultaat = async () => {
+// Stap 4 gaf een SyntaxError: await mag enkel in een async-functie of op het
+// hoogste niveau van een module. Met async werkt het wel.
+const showResult = async () => {
     console.log('In een async-functie:', await multiply(4, 7))
 }
 
-toonResultaat()
+showResult()

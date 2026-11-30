@@ -41,8 +41,8 @@ multiply(2, 3)
     .then((result) => {
         console.log('Stap 5:', result)
     })
-    .catch((fout) => {
-        console.error('Er ging iets mis:', fout.message)
+    .catch((error) => {
+        console.error('Er ging iets mis:', error.message)
     })
 
 // Oefening 5 - Foutafhandeling met .catch() in plaats van try/catch
@@ -62,6 +62,6 @@ multiply(2, 3)
     .then((result) => {
         console.log('Fouttest stap 4 komt niet meer aan bod:', result)
     })
-    .catch((fout) => {
-        console.error('Fout opgevangen:', fout.message)
+    .catch((error) => {
+        console.error('Fout opgevangen:', error.message)
     })

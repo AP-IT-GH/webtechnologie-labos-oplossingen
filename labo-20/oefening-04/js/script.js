@@ -25,8 +25,8 @@ const main = async () => {
 
         result = await multiply(result, 2)
         console.log('Stap 5:', result)
-    } catch (fout) {
-        console.error('Er ging iets mis:', fout.message)
+    } catch (error) {
+        console.error('Er ging iets mis:', error.message)
     }
 }
 

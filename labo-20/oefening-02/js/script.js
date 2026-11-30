@@ -1,5 +1,5 @@
 // Vraag toestemming zodra de pagina geladen is
-const vraagToestemming = async () => {
+const requestNotificationPermission = async () => {
     const permission = await Notification.requestPermission()
 
     if (permission === 'granted') {
@@ -9,4 +9,4 @@ const vraagToestemming = async () => {
     }
 }
 
-vraagToestemming()
+requestNotificationPermission()
