@@ -7,11 +7,13 @@ const multiply = (number1, number2) => {
     })
 }
 
-// Aanroep van de functie
-multiply(4, 7)
-    .then((result) => {
+const main = async () => {
+    try {
+        const result = await multiply(4, 7)
         console.log('Resultaat:', result)
-    })
-    .catch((error) => {
-        console.error('Er ging iets mis:', error)
-    })
+    } catch (fout) {
+        console.error('Er ging iets mis:', fout.message)
+    }
+}
+
+main()
