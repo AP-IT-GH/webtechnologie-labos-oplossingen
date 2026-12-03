@@ -11,7 +11,7 @@ listEl.addEventListener('click', function (event) {
     // target is het element waarop echt geklikt werd
     console.log('target:', event.target);
 
-    if (event.target.tagName === 'LI') {
+    if (event.target.matches('li')) {
         event.target.classList.toggle('done');
     }
 });

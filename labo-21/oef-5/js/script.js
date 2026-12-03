@@ -4,7 +4,7 @@ async function getBitcoinValue() {
     const response = await fetch(apiUrl);
     const bitcoinData = await response.json();
 
-    const bitcoinValueElement = document.getElementById('bitcoinValue');
+    const bitcoinValueElement = document.querySelector('#bitcoinValue');
     bitcoinValueElement.textContent = `1 bitcoin heeft een waarde van ${bitcoinData.bpi.EUR.rate_float.toFixed(4)} euro.`;
   } catch (error) {
     console.error('Er is een fout opgetreden:', error.message);

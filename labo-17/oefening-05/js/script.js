@@ -1,3 +1,2 @@
-let item = document.querySelectorAll("li")[3];
-let container = item.parentNode;
-container.removeChild(item);
+let itemEl = document.querySelectorAll('li')[3];
+itemEl.remove();

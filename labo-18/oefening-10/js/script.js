@@ -1,7 +1,7 @@
 const openButtonEl = document.querySelector('#openDialog');
-const closeButtonEl = document.querySelector('#closeDialog');
 const dialogEl = document.querySelector('#orderDialog');
 const totalEl = document.querySelector('#dialogTotal');
+const messageEl = document.querySelector('#message');
 
 const total = 24.5;
 
@@ -13,6 +13,13 @@ openButtonEl.addEventListener('click', () => {
     dialogEl.showModal();
 });
 
-closeButtonEl.addEventListener('click', () => {
-    dialogEl.close();
+// Het formulier met method="dialog" sluit de dialoog zelf en zet returnValue
+// op de value van de knop waarop geklikt werd
+dialogEl.addEventListener('close', () => {
+    if (dialogEl.returnValue === 'confirm') {
+        messageEl.textContent = 'Bedankt voor je bestelling!';
+    } else {
+        // Ook bij Escape komen we hier, met een lege returnValue
+        messageEl.textContent = 'Je bestelling werd geannuleerd.';
+    }
 });

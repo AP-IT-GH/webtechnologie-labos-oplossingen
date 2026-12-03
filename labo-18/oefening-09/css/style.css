@@ -305,6 +305,11 @@ main {
     padding: 2rem;
   }
 
+  /* JavaScript zet enkel de class open, de CSS bepaalt wat die class doet */
+  #faq .content.open {
+    display: block;
+  }
+
 /*--- footer ---*/
 footer {
     grid-area: footer;

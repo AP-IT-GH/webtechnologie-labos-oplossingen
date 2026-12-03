@@ -1,19 +1,24 @@
-const inputField = document.querySelector('#input');
-const messageElement = document.querySelector('#message');
+const searchEl = document.querySelector('#search');
+const countEl = document.querySelector('#count');
+const itemEls = document.querySelectorAll('#cities li');
 
-inputField.addEventListener('input', function() {
-    // Ingevoerde tekst ophalen
-    const userInput = inputField.value;
+searchEl.addEventListener('keyup', (event) => {
+    // event.key vertelt welke toets ingedrukt werd
+    if (event.key === 'Escape') {
+        searchEl.value = '';
+    }
 
-    // Ingevoerde tekst weergeven
-    messageElement.textContent = userInput;
+    const query = searchEl.value.toLowerCase();
+    let visibleCount = 0;
+
+    itemEls.forEach((itemEl) => {
+        if (itemEl.textContent.toLowerCase().includes(query)) {
+            itemEl.classList.remove('hidden');
+            visibleCount++;
+        } else {
+            itemEl.classList.add('hidden');
+        }
+    });
+
+    countEl.textContent = `${visibleCount} van de ${itemEls.length} steden`;
 });
-
-// addEventListener met arrow function:
-// inputField.addEventListener('input', () => {
-//     // Ingevoerde tekst ophalen
-//     const userInput = inputField.value;
-//
-//     // Ingevoerde tekst weergeven
-//     messageElement.textContent = userInput;
-// });

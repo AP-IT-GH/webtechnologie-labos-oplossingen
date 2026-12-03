@@ -1,17 +1,14 @@
-// Haal alle elementen op met klasse collapsible (dit zijn button elementen)
-const collapsableElements = document.querySelectorAll(".collapsible");
+// Alle knoppen met de class collapsible ophalen
+const collapsibleEls = document.querySelectorAll('.collapsible');
 
-collapsableElements.forEach((collapsableElement, index) => {
-  collapsableElement.addEventListener("click", function() {
-    // Voeg de klasse active toe aan het button element
-    collapsableElement.classList.toggle("active");
-    // haal het p-element op dat onder het button element is gedefinieerd
-    const content = collapsableElement.nextElementSibling;
+collapsibleEls.forEach((collapsibleEl) => {
+    collapsibleEl.addEventListener('click', () => {
+        // De knop zelf kleurt mee zolang het antwoord openstaat
+        collapsibleEl.classList.toggle('active');
 
-    if (content.style.display === "block") {
-      content.style.display = "none";
-    } else {
-      content.style.display = "block";
-    }
-  });
-})
+        // De paragraaf net onder de knop toont of verbergt zich via dezelfde class
+        const contentEl = collapsibleEl.nextElementSibling;
+
+        contentEl.classList.toggle('open');
+    });
+});

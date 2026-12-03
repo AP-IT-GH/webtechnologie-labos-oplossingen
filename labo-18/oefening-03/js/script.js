@@ -1,14 +1,19 @@
-const form = document.querySelector('#nameForm');
+const inputField = document.querySelector('#input');
+const messageElement = document.querySelector('#message');
 
-form.addEventListener('submit', function (e) {
+inputField.addEventListener('input', function() {
+    // Ingevoerde tekst ophalen
+    const userInput = inputField.value;
 
-  // standaard HTML gedrag voorkomen
-  e.preventDefault();
-
-  // ingevulde naam ophalen
-  const firstName = document.querySelector('#first-name').value;
-
-  // naam uitlezen op scherm
-  const messageElement = document.querySelector('#message');
-  messageElement.innerHTML = firstName;
+    // Ingevoerde tekst weergeven
+    messageElement.textContent = userInput;
 });
+
+// addEventListener met arrow function:
+// inputField.addEventListener('input', () => {
+//     // Ingevoerde tekst ophalen
+//     const userInput = inputField.value;
+//
+//     // Ingevoerde tekst weergeven
+//     messageElement.textContent = userInput;
+// });

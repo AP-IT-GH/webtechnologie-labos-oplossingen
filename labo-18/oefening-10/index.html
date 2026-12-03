@@ -13,11 +13,16 @@
   <main>
     <h1>winkelmandje</h1>
     <button id="openDialog">Bestelling bevestigen</button>
+    <p id="message"></p>
 
     <dialog id="orderDialog">
       <h2>Bestelling bevestigen</h2>
       <p id="dialogTotal"></p>
-      <button id="closeDialog">Sluiten</button>
+
+      <form method="dialog">
+        <button value="cancel">Annuleren</button>
+        <button value="confirm">Bevestigen</button>
+      </form>
     </dialog>
   </main>
 </body>

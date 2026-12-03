@@ -4,17 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="#" type="image/x-icon">
-  <title>oefening 4: reageren op invoer van gebruiker</title>
+  <title>oefening 4: live zoeken in een lijst</title>
 
+  <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/script.js"></script>
 </head>
 <body>
   <main>
-    <h2 id="message"></h2>
-    <form id="nameForm" action="#" method="post">
-      <label for="input">Invoer: </label>
-      <input type="text" name="input" id="input">
-    </form>
+    <h1>steden</h1>
+
+    <label for="search">Zoek een stad: </label>
+    <input type="search" id="search" placeholder="typ om te zoeken...">
+
+    <p id="count"></p>
+
+    <ul id="cities">
+      <li>Antwerpen</li>
+      <li>Brugge</li>
+      <li>Brussel</li>
+      <li>Gent</li>
+      <li>Hasselt</li>
+      <li>Leuven</li>
+      <li>Luik</li>
+      <li>Mechelen</li>
+      <li>Oostende</li>
+    </ul>
   </main>
 </body>
 </html>
