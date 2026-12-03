@@ -1,5 +1,2 @@
-let color = window.getComputedStyle(
-  document.querySelector("#bg-grey")
-).backgroundColor;
-
-console.log(color);
+let itemEl = document.querySelectorAll('li')[3];
+itemEl.remove();

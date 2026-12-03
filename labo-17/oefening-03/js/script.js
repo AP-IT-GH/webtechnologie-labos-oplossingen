@@ -1,2 +1,1 @@
-const newSource = "assets/images/nieuwe-afbeelding.png";
-document.querySelector("#myImage").src = newSource;
+console.log(document.querySelector("#myImage").src);
