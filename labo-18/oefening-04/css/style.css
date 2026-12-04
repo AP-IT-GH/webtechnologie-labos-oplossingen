@@ -1,3 +1,86 @@
+/* De lijst krimpt tijdens het zoeken, daarom lijnen we bovenaan uit:
+   zo blijft de kaart op zijn plaats staan. */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+  width: min(100% - 2rem, 28rem);
+  padding: 2rem;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.1);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+button {
+  padding: .6rem 1.2rem;
+  font: inherit;
+  color: #fff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+label {
+  font-size: .875rem;
+  font-weight: bold;
+  color: #475569;
+}
+
+input {
+  padding: .75rem 1rem;
+  font: inherit;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+#count {
+  margin: 0;
+  font-size: .875rem;
+  color: #64748b;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: .5rem .75rem;
+  border-radius: 6px;
+  background-color: #f1f5f9;
+}
+
 .hidden {
   display: none;
 }

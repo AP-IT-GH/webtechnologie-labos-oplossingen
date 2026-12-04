@@ -39,7 +39,7 @@ for (let i = 1; i <= TOTAL_BUTTONS; i++) {
             }
         } else {
             button.disabled = true;
-            button.classList.add('disabled');
+            button.classList.add('miss');
         }
     });
 
