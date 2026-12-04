@@ -11,9 +11,12 @@ async function listColleges() {
     const response = await fetch(apiUrl);
     const colleges = await response.json();
 
+    document.querySelector('#collegesHeading').textContent =
+        `Colleges in ${selectedCountry}:`;
+
     const collegesList = document.querySelector('#collegesList');
-    collegesList.innerHTML = `<p>Colleges in ${selectedCountry}:</p>`;
-    
+    collegesList.textContent = '';
+
     colleges.forEach(college => {
       const listItem = document.createElement('li');
       listItem.textContent = college.name;

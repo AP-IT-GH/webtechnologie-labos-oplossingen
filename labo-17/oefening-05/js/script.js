@@ -12,4 +12,3 @@ lastItem.textContent = "Nieuw onderaan";
 
 list.appendChild(lastItem);
 
-console.log(list.innerHTML);

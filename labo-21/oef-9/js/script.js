@@ -14,7 +14,7 @@ async function searchCocktails() {
     const data = await response.json();
 
     const cocktailList = document.querySelector('#cocktailList');
-    cocktailList.innerHTML = '';
+    cocktailList.textContent = '';
 
     if (data.drinks) {
       data.drinks.forEach(cocktail => {

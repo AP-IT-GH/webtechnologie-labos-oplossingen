@@ -8,10 +8,15 @@ async function getJoke() {
     const joke = await response.json();
 
     const jokeContainer = document.querySelector('#jokeContainer');
-    jokeContainer.innerHTML = `
-      <p>${joke.setup}</p>
-      <p>${joke.delivery}</p>
-    `;
+    jokeContainer.textContent = '';
+
+    const setupEl = document.createElement('p');
+    setupEl.textContent = joke.setup;
+    jokeContainer.appendChild(setupEl);
+
+    const deliveryEl = document.createElement('p');
+    deliveryEl.textContent = joke.delivery;
+    jokeContainer.appendChild(deliveryEl);
   } catch (error) {
     console.error('Er is een fout opgetreden:', error.message);
   }
