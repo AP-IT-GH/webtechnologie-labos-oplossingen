@@ -1,25 +1,46 @@
-const openButtonEl = document.querySelector('#openDialog');
-const dialogEl = document.querySelector('#orderDialog');
-const totalEl = document.querySelector('#dialogTotal');
-const messageEl = document.querySelector('#message');
+const listEl = document.querySelector('#shoppingList');
+const addButtonEl = document.querySelector('#addItem');
 
-const total = 24.5;
+let counter = 1;
 
-openButtonEl.addEventListener('click', () => {
-    // De inhoud van de dialoog vullen voor we hem openen
-    totalEl.textContent = `Totaal: € ${total.toFixed(2)}`;
+// Eén listener op de ul: de clicks op de li's bubbelen hier naartoe.
+// Dit noemen we event delegation.
+listEl.addEventListener('click', function (event) {
+    // currentTarget is altijd de ul: daar staat de listener op
+    console.log('currentTarget:', event.currentTarget);
+    // target is het element waarop echt geklikt werd
+    console.log('target:', event.target);
 
-    // showModal() opent de dialoog als modal: de achtergrond wordt verduisterd
-    dialogEl.showModal();
+    if (event.target.matches('li')) {
+        event.target.classList.toggle('done');
+    }
 });
 
-// Het formulier met method="dialog" sluit de dialoog zelf en zet returnValue
-// op de value van de knop waarop geklikt werd
-dialogEl.addEventListener('close', () => {
-    if (dialogEl.returnValue === 'confirm') {
-        messageEl.textContent = 'Bedankt voor je bestelling!';
-    } else {
-        // Ook bij Escape komen we hier, met een lege returnValue
-        messageEl.textContent = 'Je bestelling werd geannuleerd.';
-    }
+function removeItem(event) {
+    // closest() zoekt het eerste parent-element dat bij de selector past
+    event.target.closest('li').remove();
+
+    // Zonder stopPropagation() bubbelt deze klik door naar de ul en loopt
+    // de listener hierboven ook nog, op een li die al verwijderd is.
+    event.stopPropagation();
+}
+
+listEl.querySelectorAll('li button').forEach((buttonEl) => {
+    buttonEl.addEventListener('click', removeItem);
+});
+
+addButtonEl.addEventListener('click', function () {
+    const itemEl = document.createElement('li');
+    itemEl.textContent = `nieuw item ${counter}`;
+    counter++;
+
+    const removeButtonEl = document.createElement('button');
+    removeButtonEl.textContent = 'x';
+    removeButtonEl.addEventListener('click', removeItem);
+
+    itemEl.appendChild(removeButtonEl);
+
+    // Dit nieuwe item heeft geen eigen click-listener nodig om doorstreept
+    // te worden: de listener op de ul vangt die klik ook op.
+    listEl.appendChild(itemEl);
 });

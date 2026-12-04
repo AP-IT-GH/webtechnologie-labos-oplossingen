@@ -1,46 +1,29 @@
-const listEl = document.querySelector('#shoppingList');
-const addButtonEl = document.querySelector('#addItem');
+const formEl = document.querySelector('#pizzaForm');
+const chosenEl = document.querySelector('#chosen');
+const totalEl = document.querySelector('#total');
 
-let counter = 1;
+// Het change-event van een checkbox bubbelt, dus één listener op het
+// formulier volstaat voor alle checkboxes.
+formEl.addEventListener('change', function (event) {
+    // checked vertelt of de topping net aan- of afgevinkt werd
+    console.log(`${event.target.value} is ${event.target.checked ? 'aangevinkt' : 'afgevinkt'}`);
 
-// Eén listener op de ul: de clicks op de li's bubbelen hier naartoe.
-// Dit noemen we event delegation.
-listEl.addEventListener('click', function (event) {
-    // currentTarget is altijd de ul: daar staat de listener op
-    console.log('currentTarget:', event.currentTarget);
-    // target is het element waarop echt geklikt werd
-    console.log('target:', event.target);
+    const checkedEls = formEl.querySelectorAll('input[type="checkbox"]:checked');
 
-    if (event.target.matches('li')) {
-        event.target.classList.toggle('done');
+    const toppings = [];
+    let total = 0;
+
+    checkedEls.forEach((checkboxEl) => {
+        toppings.push(checkboxEl.value);
+        // data-price komt in JavaScript terecht als dataset.price, maar wel als string
+        total += Number(checkboxEl.dataset.price);
+    });
+
+    if (toppings.length === 0) {
+        chosenEl.textContent = 'nog geen toppings gekozen';
+    } else {
+        chosenEl.textContent = `Gekozen: ${toppings.join(', ')}`;
     }
-});
 
-function removeItem(event) {
-    // closest() zoekt het eerste parent-element dat bij de selector past
-    event.target.closest('li').remove();
-
-    // Zonder stopPropagation() bubbelt deze klik door naar de ul en loopt
-    // de listener hierboven ook nog, op een li die al verwijderd is.
-    event.stopPropagation();
-}
-
-listEl.querySelectorAll('li button').forEach((buttonEl) => {
-    buttonEl.addEventListener('click', removeItem);
-});
-
-addButtonEl.addEventListener('click', function () {
-    const itemEl = document.createElement('li');
-    itemEl.textContent = `nieuw item ${counter}`;
-    counter++;
-
-    const removeButtonEl = document.createElement('button');
-    removeButtonEl.textContent = 'x';
-    removeButtonEl.addEventListener('click', removeItem);
-
-    itemEl.appendChild(removeButtonEl);
-
-    // Dit nieuwe item heeft geen eigen click-listener nodig om doorstreept
-    // te worden: de listener op de ul vangt die klik ook op.
-    listEl.appendChild(itemEl);
+    totalEl.textContent = `Totaal: € ${total.toFixed(2)}`;
 });

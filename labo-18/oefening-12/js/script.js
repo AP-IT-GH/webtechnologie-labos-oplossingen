@@ -1,29 +1,25 @@
-const formEl = document.querySelector('#pizzaForm');
-const chosenEl = document.querySelector('#chosen');
-const totalEl = document.querySelector('#total');
+const openButtonEl = document.querySelector('#openDialog');
+const dialogEl = document.querySelector('#orderDialog');
+const totalEl = document.querySelector('#dialogTotal');
+const messageEl = document.querySelector('#message');
 
-// Het change-event van een checkbox bubbelt, dus één listener op het
-// formulier volstaat voor alle checkboxes.
-formEl.addEventListener('change', function (event) {
-    // checked vertelt of de topping net aan- of afgevinkt werd
-    console.log(`${event.target.value} is ${event.target.checked ? 'aangevinkt' : 'afgevinkt'}`);
+const total = 24.5;
 
-    const checkedEls = formEl.querySelectorAll('input[type="checkbox"]:checked');
-
-    const toppings = [];
-    let total = 0;
-
-    checkedEls.forEach((checkboxEl) => {
-        toppings.push(checkboxEl.value);
-        // data-price komt in JavaScript terecht als dataset.price, maar wel als string
-        total += Number(checkboxEl.dataset.price);
-    });
-
-    if (toppings.length === 0) {
-        chosenEl.textContent = 'nog geen toppings gekozen';
-    } else {
-        chosenEl.textContent = `Gekozen: ${toppings.join(', ')}`;
-    }
-
+openButtonEl.addEventListener('click', () => {
+    // De inhoud van de dialoog vullen voor we hem openen
     totalEl.textContent = `Totaal: € ${total.toFixed(2)}`;
+
+    // showModal() opent de dialoog als modal: de achtergrond wordt verduisterd
+    dialogEl.showModal();
+});
+
+// Het formulier met method="dialog" sluit de dialoog zelf en zet returnValue
+// op de value van de knop waarop geklikt werd
+dialogEl.addEventListener('close', () => {
+    if (dialogEl.returnValue === 'confirm') {
+        messageEl.textContent = 'Bedankt voor je bestelling!';
+    } else {
+        // Ook bij Escape komen we hier, met een lege returnValue
+        messageEl.textContent = 'Je bestelling werd geannuleerd.';
+    }
 });

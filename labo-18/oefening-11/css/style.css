@@ -39,42 +39,29 @@ button:hover {
   background-color: #1d4ed8;
 }
 
-ul {
+form {
   display: flex;
   flex-direction: column;
-  gap: .25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: .5rem;
 }
 
-li {
+form label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   padding: .5rem .75rem;
   border-radius: 6px;
   background-color: #f1f5f9;
-}
-
-li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
   cursor: pointer;
 }
 
-li.done {
-  color: #94a3b8;
-  text-decoration: line-through;
-}
-
-li button {
-  padding: .1rem .55rem;
-  font-size: .8rem;
+#chosen {
+  margin: 0;
   color: #475569;
-  background-color: #e2e8f0;
 }
 
-li button:hover {
-  color: #fff;
-  background-color: #ef4444;
+#total {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: bold;
 }
