@@ -17,7 +17,7 @@ cardsBroodje.forEach(card => {
             } else {
                 cardsBroodje.forEach(c => c.classList.remove('active'));
                 button.classList.add('active');
-                selectedBroodje = button.querySelector('.card__text').textContent.trim();
+                selectedBroodje = button.dataset.value;
             }
         }
     });
@@ -35,7 +35,7 @@ cardsSaus.forEach(card => {
             } else {
                 cardsSaus.forEach(c => c.classList.remove('active'));
                 button.classList.add('active');
-                selectedSaus = button.querySelector('.card__text').textContent.trim();
+                selectedSaus = button.dataset.value;
             }
         }
     });
@@ -53,7 +53,7 @@ cardsBeleg.forEach(card => {
             } else {
                 cardsBeleg.forEach(c => c.classList.remove('active'));
                 button.classList.add('active');
-                selectedBeleg = button.querySelector('.card__text').textContent.trim();
+                selectedBeleg = button.dataset.value;
             }
         }
     });
