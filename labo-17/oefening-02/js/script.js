@@ -1,14 +1,7 @@
-// de children van de parent opvragen
-const list = document.querySelector("#list");
-console.log(`De lijst heeft ${list.children.length} children`);
-
-// alle li-elementen selecteren en de NodeList doorlopen met forEach
-const items = document.querySelectorAll("#list li");
+// de children van de lijst selecteren met de child-selector
+const items = document.querySelectorAll("#list > li");
+console.log(`De lijst heeft ${items.length} children`);
 
 items.forEach((item, index) => {
   item.textContent = `${index + 1}. ${item.textContent}`;
 });
-
-// children is een HTMLCollection en heeft dus geen forEach
-// wil je er toch over loopen, maak er dan eerst een array van
-// [...list.children].forEach((item) => console.log(item.textContent));
