@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>oefening 6: Unix timestamp converter</title>
+    <title>oefening 3: Unix timestamp converter</title>
 
-    <script type="module" src="js/script.js"></script>
+    <script type="module" src="./js/script.js"></script>
 </head>
 <body>
     <main>
         <h1>Unix Timestamp Converter</h1>
 
         <label for="timestampInput">Voer een UNIX-timestamp in:</label>
-        <input type="text" id="timestampInput" placeholder="Voer UNIX-timestamp in">
+        <input type="number" id="timestampInput" min="0" placeholder="Voer UNIX-timestamp in">
         <button id="convertButton">Converteer</button>
 
         <div id="result"></div>
