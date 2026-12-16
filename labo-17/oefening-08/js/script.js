@@ -1,4 +1,4 @@
-let color = window.getComputedStyle(
+let color = getComputedStyle(
   document.querySelector("#bg-grey")
 ).backgroundColor;
 

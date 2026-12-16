@@ -21,7 +21,7 @@ a[lang="en"] {
 }
 
 /* *= : de waarde bevat deze letterreeks ergens */
-a[href*="apload"] {
+a[href*="programmeren-ap"] {
 	color: darkgreen;
 }
 
