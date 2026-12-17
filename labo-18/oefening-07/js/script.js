@@ -1,13 +1,13 @@
-const TOTAL_BUTTONS = 100;
-const CORRECT_COUNT = 3;
+const totalButtons = 100;
+const correctCount = 3;
 
 const buttonGrid = document.querySelector('#buttonGrid');
 const statusElement = document.querySelector('#status');
 
 // Kies 3 willekeurige "juiste" knoppen
 const correctNumbers = [];
-while (correctNumbers.length < CORRECT_COUNT) {
-    const number = Math.floor(Math.random() * TOTAL_BUTTONS) + 1;
+while (correctNumbers.length < correctCount) {
+    const number = Math.floor(Math.random() * totalButtons) + 1;
     // check als de knop al in de lijst staat, zo niet, voeg toe
     if (!correctNumbers.includes(number)) {
         correctNumbers.push(number);
@@ -18,11 +18,11 @@ console.log('HINT: De juiste knoppen zijn:', correctNumbers.join(', '));
 
 let found = 0;
 
-for (let i = 1; i <= TOTAL_BUTTONS; i++) {
+for (let i = 1; i <= totalButtons; i++) {
     const button = document.createElement('button');
     button.textContent = i;
 
-    button.addEventListener('click', function () {
+    button.addEventListener('click', () => {
         if (button.disabled) {
             return
         }
@@ -32,10 +32,10 @@ for (let i = 1; i <= TOTAL_BUTTONS; i++) {
             button.classList.add('found');
             found++;
 
-            if (found === CORRECT_COUNT) {
+            if (found === correctCount) {
                 statusElement.textContent = 'Gefeliciteerd! Je hebt alle 3 juiste knoppen gevonden!';
             } else {
-                statusElement.textContent = `Goed! Nog ${CORRECT_COUNT - found} te gaan.`;
+                statusElement.textContent = `Goed! Nog ${correctCount - found} te gaan.`;
             }
         } else {
             button.disabled = true;

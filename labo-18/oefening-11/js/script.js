@@ -4,7 +4,7 @@ const totalEl = document.querySelector('#total');
 
 // Het change-event van een checkbox bubbelt, dus één listener op het
 // formulier volstaat voor alle checkboxes.
-formEl.addEventListener('change', function (event) {
+formEl.addEventListener('change', (event) => {
     // checked vertelt of de topping net aan- of afgevinkt werd
     console.log(`${event.target.value} is ${event.target.checked ? 'aangevinkt' : 'afgevinkt'}`);
 

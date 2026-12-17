@@ -1,7 +1,7 @@
 const todoList = document.querySelector('#todoList');
 const addItemButton = document.querySelector('#addItem');
 
-addItemButton.addEventListener('click', function (e) {
+addItemButton.addEventListener('click', () => {
     // Nieuw li-element maken
     const newTodoItem = document.createElement('li');
     newTodoItem.textContent = 'Nieuw to-do item';

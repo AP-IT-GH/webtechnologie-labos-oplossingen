@@ -1,12 +1,12 @@
 // deel a: stijlen rechtstreeks aanpassen via de style-property
-const RED = "rgb(255,70,0)";
-const BLUE = "rgb(20,20,255)";
+const red = "rgb(255,70,0)";
+const blue = "rgb(20,20,255)";
 
 let p1 = document.querySelector(".red");
-p1.style.color = RED;
+p1.style.color = red;
 
 let p2 = document.querySelector(".blue");
-p2.style.color = BLUE;
+p2.style.color = blue;
 
 // deel b: stijlen aanpassen via classList
 // de opmaak zelf staat in css/style.css, JS bepaalt enkel wanneer ze geldt

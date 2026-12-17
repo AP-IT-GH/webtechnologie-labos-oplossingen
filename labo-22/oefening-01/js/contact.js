@@ -12,8 +12,8 @@ const getThankyouMessage = async () => {
     return message;
 }
 
-form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
     const message = await getThankyouMessage();
     modalMessage.textContent = message;
     submitModal.style.display = "block";

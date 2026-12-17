@@ -5,7 +5,7 @@ let counter = 1;
 
 // Eén listener op de ul: de clicks op de li's bubbelen hier naartoe.
 // Dit noemen we event delegation.
-listEl.addEventListener('click', function (event) {
+listEl.addEventListener('click', (event) => {
     // currentTarget is altijd de ul: daar staat de listener op
     console.log('currentTarget:', event.currentTarget);
     // target is het element waarop echt geklikt werd
@@ -29,7 +29,7 @@ listEl.querySelectorAll('li button').forEach((buttonEl) => {
     buttonEl.addEventListener('click', removeItem);
 });
 
-addButtonEl.addEventListener('click', function () {
+addButtonEl.addEventListener('click', () => {
     const itemEl = document.createElement('li');
     itemEl.textContent = `nieuw item ${counter}`;
     counter++;
